@@ -5,11 +5,14 @@
  * @copyright Jeremy Chaufourier <jeremy@chaufourier.fr>
  */
 
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { Readable } from 'node:stream'
 import { buffer } from 'node:stream/consumers'
 import { test } from '@japa/runner'
 
-import { AdonisDriveStorage } from '../index.js'
+import { AdonisDriveStorage, AttachmentManager, AttachmentService } from '../index.js'
 
 test.group('AdonisDriveStorage', () => {
   test('writes an attachment through the selected Drive disk', async ({ assert }) => {
@@ -38,6 +41,40 @@ test.group('AdonisDriveStorage', () => {
     assert.deepEqual(calls, [
       { disk: 's3', path: 'users/42/avatar.jpg', contents: new Uint8Array([1, 2, 3]) },
     ])
+  })
+
+  test('passes the byte length of uploaded files to Drive and writes empty files as bytes', async ({ assert }) => {
+    const calls: Array<{ method: 'put' | 'putStream'; body: string; contentLength?: number }> = []
+    const storage = new AdonisDriveStorage({
+      use: () => ({
+        async put(_path, body) {
+          calls.push({ method: 'put', body: Buffer.from(body).toString() })
+        },
+        async putStream(_path, stream, options?: { contentLength: number }) {
+          calls.push({ method: 'putStream', body: (await buffer(stream)).toString(), ...options })
+        },
+        async getBytes() { return new Uint8Array() },
+        async delete() {},
+      }),
+    })
+    const manager = new AttachmentManager(new AttachmentService({
+      storage, defaultDisk: 's3', queue: { async enqueue() {} },
+    }))
+    const directory = await mkdtemp(join(tmpdir(), 'attachment-drive-'))
+    try {
+      const tmpPath = join(directory, 'upload.txt')
+      for (const body of ['été', '']) {
+        await writeFile(tmpPath, body)
+        const draft = await manager.createFromFile({ tmpPath, clientName: 'upload.txt' })
+        await draft.persist()
+      }
+      assert.deepEqual(calls, [
+        { method: 'putStream', body: 'été', contentLength: 5 },
+        { method: 'put', body: '' },
+      ])
+    } finally {
+      await rm(directory, { recursive: true, force: true })
+    }
   })
 
   test('falls back to bytes for disks without streaming methods', async ({ assert }) => {

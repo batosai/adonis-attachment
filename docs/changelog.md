@@ -3,6 +3,18 @@
 New features, changes, and fixes in Adonis Attachment v6.
 For earlier versions, see the [v5 changelog](https://adonis-attachment.jrmc.dev/changelog).
 
+## 6.0.0-beta.7
+
+### Fixed
+
+- Fix a regression in beta.6 that caused uploads from files to fail on S3-compatible
+  storage such as MinIO with an invalid `x-amz-decoded-content-length` header.
+  The Drive adapter now passes the file size in bytes to `putStream()`.
+  Empty files use `put()` because FlyDrive drops a zero length from the stream options.
+  See [#39](https://github.com/batosai/adonis-attachment/issues/39).
+
+> Released at *2026-11-22*
+
 ## 6.0.0-beta.6
 
 ### Breaking changes

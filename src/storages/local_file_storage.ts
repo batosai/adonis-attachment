@@ -14,7 +14,13 @@ import { randomUUID } from 'node:crypto'
 
 import type { ApplicationService } from '@adonisjs/core/types'
 
-import type { AttachmentStorage, AttachmentStorageContext, StorageLocation, WriteAttachmentInput } from '../core/storage.js'
+import type {
+  AttachmentStorage,
+  AttachmentStorageContext,
+  StorageLocation,
+  WriteAttachmentInput,
+  WriteAttachmentStreamInput,
+} from '../core/storage.js'
 import { AttachmentError } from '../errors.js'
 
 export type LocalFileStorageOptions = {
@@ -55,7 +61,7 @@ export class LocalFileStorage implements AttachmentStorage {
     return createReadStream(this.#resolve(location))
   }
 
-  async writeStream(input: Omit<WriteAttachmentInput, 'body'> & { stream: Readable }): Promise<void> {
+  async writeStream(input: WriteAttachmentStreamInput): Promise<void> {
     try {
       await this.#write(input, (path) => pipeline(input.stream, createWriteStream(path, { flags: 'wx' })))
     } finally {

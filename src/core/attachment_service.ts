@@ -179,8 +179,11 @@ export class AttachmentService {
     if (source.file) {
       const stream = Readable.from(readSizedFile(source.file.path, source.file.size), { objectMode: false })
       try {
-        if (this.#storage.writeStream) await this.#storage.writeStream({ ...location, stream })
-        else await this.#storage.write({ ...location, body: await buffer(stream) })
+        if (this.#storage.writeStream) {
+          await this.#storage.writeStream({ ...location, stream, contentLength: source.file.size })
+        } else {
+          await this.#storage.write({ ...location, body: await buffer(stream) })
+        }
       } finally {
         stream.destroy()
       }

@@ -132,6 +132,7 @@ export {
   type AttachmentSignedUrlOptions,
   type StorageLocation,
   type WriteAttachmentInput,
+  type WriteAttachmentStreamInput,
 } from './storage.js'
 
 export type { AttachmentStore, AttachmentStoreContext, AttachmentStoreFactory, AttachmentStoreConfig } from './attachment_store.js'

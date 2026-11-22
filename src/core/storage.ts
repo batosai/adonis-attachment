@@ -23,6 +23,12 @@ export type WriteAttachmentInput = StorageLocation & {
   mimeType: string
 }
 
+export type WriteAttachmentStreamInput = Omit<WriteAttachmentInput, 'body'> & {
+  stream: Readable
+  /** Exact byte length of the stream when known. */
+  contentLength?: number
+}
+
 /**
  * Storage boundary implemented by Adonis Drive or any application-specific backend.
  */
@@ -32,7 +38,7 @@ export interface AttachmentStorage {
   write(input: WriteAttachmentInput): Promise<void>
   read(location: StorageLocation): Promise<Uint8Array>
   readStream?(location: StorageLocation): Promise<Readable>
-  writeStream?(input: Omit<WriteAttachmentInput, 'body'> & { stream: Readable }): Promise<void>
+  writeStream?(input: WriteAttachmentStreamInput): Promise<void>
   remove(location: StorageLocation): Promise<void>
   /** Returns a public URL when the storage backend has one. */
   getUrl?(location: StorageLocation): Promise<string | undefined>

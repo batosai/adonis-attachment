@@ -2,5 +2,8 @@ build/
 node_modules/
 docs/.vitepress/cache/
 docs/.vitepress/dist/
+docs/.env
+docs/.env.*.local
+docs/.env.local
 deploy.config.json
 Caddyfile

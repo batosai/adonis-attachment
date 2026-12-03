@@ -156,6 +156,7 @@
     "@japa/assert": "^4.2.0",
     "@japa/runner": "^4.5.0",
     "@libsql/sqlite3": "^0.3.1",
+    "@sentry/vue": "^11.23.0",
     "@types/luxon": "^3.7.6",
     "@types/node": "^24.19.2",
     "better-sqlite3": "^12.11.1",

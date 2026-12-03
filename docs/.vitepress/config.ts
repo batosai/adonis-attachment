@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitepress'
+import { defineConfig, loadEnv, type DefaultTheme, type UserConfigFn } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 import { glob, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, relative, resolve } from 'node:path'
@@ -59,12 +59,13 @@ async function getPublicMarkdownFiles(): Promise<string[]> {
   return files
 }
 
-export default withMermaid(
+const config = withMermaid(
   defineConfig({
     title: 'Adonis Attachment',
     description:
       'File attachments for AdonisJS 7: storage, image variants, and optional Lucid persistence, without the coupling.',
     cleanUrls: true,
+    vite: { envDir: docsRoot },
     head: [
       [
         'script',
@@ -139,3 +140,29 @@ export default withMermaid(
     },
   })
 )
+
+const configure: UserConfigFn<DefaultTheme.Config> = ({ mode }) => {
+  const { VITE_RUSTRAK_PROJECT, VITE_RUSTRAK_KEY } = loadEnv(mode, docsRoot)
+
+  if (!VITE_RUSTRAK_PROJECT || !VITE_RUSTRAK_KEY) {
+    return config
+  }
+
+  return {
+    ...config,
+    head: [
+      ...(config.head ?? []),
+      [
+        'script',
+        {
+          defer: '',
+          src: 'https://rustrak.jrmc.app/public/web-traffic/script.js',
+          'data-project': VITE_RUSTRAK_PROJECT,
+          'data-key': VITE_RUSTRAK_KEY,
+        },
+      ],
+    ],
+  }
+}
+
+export default configure

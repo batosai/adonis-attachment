@@ -49,7 +49,7 @@ node ace configure @jrmc/adonis-attachment
 If you use an AI coding agent (Claude Code, Cursor, Codex...), you can install skills that teach it the package API, variants/converters configuration and version migrations:
 
 ```sh
-npx skills add batosai/adonis-attachment
+npx skills add batosai/adonis-attachment/skills#5.x
 ```
 
 ## Sample

@@ -9,7 +9,7 @@ Without them, agents tend to rely on outdated knowledge (old config structure, r
 Run this in your AdonisJS project:
 
 ```sh
-npx skills add batosai/adonis-attachment
+npx skills add batosai/adonis-attachment/skills#5.x
 ```
 
 The CLI lets you pick which skills to install and copies them into your project (e.g. `.claude/skills/` for Claude Code). Your agent will then load them automatically when the task matches.
@@ -47,5 +47,5 @@ Breaking changes for each major version (v1 → v5), plus notes for coming from 
 Re-run the install command after upgrading the package to a new major version:
 
 ```sh
-npx skills add batosai/adonis-attachment
+npx skills add batosai/adonis-attachment/skills#5.x
 ```

@@ -1,8 +1,10 @@
-name: Notify on Pull Request
+name: notify on Pull Request
 
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, edited, closed]
+
+permissions: {}
 
 jobs:
   notify-telegram:
@@ -10,7 +12,7 @@ jobs:
 
     steps:
       - name: Send Telegram Notification
-        uses: appleboy/telegram-action@master
+        uses: appleboy/telegram-action@68ac04bda0e0f4755e24649161566b4b6732cc83 # v1.1.2
         with:
           token: ${{ secrets.BOT_TOKEN }}
           to: ${{ secrets.CHAT_ID }}

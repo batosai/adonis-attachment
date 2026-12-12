@@ -17,10 +17,10 @@ version and configuration first; they do not authorize an automatic major-versio
 
 ## Install in your project
 
-To install the current v6 skills directly from GitHub, explicitly target the `6.x` branch:
+Install the current v6 skills directly from GitHub:
 
 ```sh
-npx skills add batosai/adonis-attachment/skills#6.x
+npx skills add batosai/adonis-attachment/skills
 ```
 
 After installing a v6 package release that includes `skills`, run from your application root:
@@ -47,9 +47,6 @@ For local beta testing before publication, use the path to the v6 checkout inste
 npx skills add /absolute/path/to/refont/skills --list
 npx skills add /absolute/path/to/refont/skills
 ```
-
-Use the installed package or a known v6 source, not the repository's unspecified default
-branch: that branch may still contain v5 skills. Keep the v5 skills for v5 projects only.
 
 ## Use and update
 

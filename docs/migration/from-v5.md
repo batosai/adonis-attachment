@@ -28,10 +28,10 @@ AdonisJS 7 and Node.js 24+ first if necessary.
 
 ## Install the v6 migration skill
 
-Before using either AI-agent prompt below, install the skill from the package's `6.x` branch:
+Install the v6 migration skill before using either AI-agent prompt below:
 
 ```sh
-npx skills add batosai/adonis-attachment/skills#6.x
+npx skills add batosai/adonis-attachment/skills
 ```
 
 Installing the skill adds migration instructions to your coding agent only. It does **not** install

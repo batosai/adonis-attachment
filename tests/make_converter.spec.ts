@@ -29,7 +29,7 @@ test.group('make:converter', () => {
     } as never)
 
     assert.deepEqual(generated, [{ root: stubsRoot, path: 'converters/converter.stub', state: { name: 'thumbnail' } }])
-    const stub = await readFile(join(stubsRoot, 'converters/converter.stub'), 'utf8')
+    const stub = (await readFile(join(stubsRoot, 'converters/converter.stub'), 'utf8')).replaceAll('\r\n', '\n')
     assert.include(stub, "app.makePath('app/converters'")
     assert.include(stub, 'extends Converter')
     assert.include(stub, 'async handle')

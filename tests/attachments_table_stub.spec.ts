@@ -40,7 +40,7 @@ test.group('attachments table migration stub', () => {
     })
 
     assert.deepEqual(state, {
-      destination: '/app/database/migrations/1700000000000_create_media_attachments_table.ts',
+      destination: join('/app/database/migrations', '1700000000000_create_media_attachments_table.ts'),
       tableName: 'media_attachments',
       className: 'MediaAttachments',
     })
@@ -98,8 +98,8 @@ test.group('attachments table migration stub', () => {
     assert.equal(stub.path, 'migrations/attachments_table.stub')
     assert.equal(stub.state.tableName, 'media_attachments')
     assert.equal(stub.state.className, 'MediaAttachments')
-    assert.match(String(stub.state.destination), /^\/app\/database\/migrations\/\d+_create_media_attachments_table\.ts$/)
-    assert.match(message, /^Created \/app\/database\/migrations\//)
+    assert.match(String(stub.state.destination).replaceAll('\\', '/'), /^\/app\/database\/migrations\/\d+_create_media_attachments_table\.ts$/)
+    assert.match(message.replaceAll('\\', '/'), /^Created \/app\/database\/migrations\//)
   })
 
   test('uses the configured Lucid table when the command has no --table flag', async ({

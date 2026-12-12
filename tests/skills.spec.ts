@@ -20,7 +20,9 @@ async function markdownFiles(directory: string): Promise<string[]> {
 
 test.group('consumer skills', () => {
   test('includes every skill and reference in the npm package', async ({ assert }) => {
-    const { stdout } = await runCommand('npm', ['pack', '--dry-run', '--ignore-scripts', '--json'], {
+    const npm = process.env.npm_execpath
+    const args = ['pack', '--dry-run', '--ignore-scripts', '--json']
+    const { stdout } = await runCommand(npm ? process.execPath : 'npm', npm ? [npm, ...args] : args, {
       cwd: root, temporaryNpmCache: true,
     })
     const [archive] = JSON.parse(stdout) as Array<{ files: Array<{ path: string }> }>
@@ -33,10 +35,10 @@ test.group('consumer skills', () => {
   test('keeps references inside each independently installable skill', async ({ assert }) => {
     for (const name of await readdir(skillsRoot)) {
       const directory = resolve(skillsRoot, name)
-      const entry = await readFile(resolve(directory, 'SKILL.md'), 'utf8')
+      const entry = (await readFile(resolve(directory, 'SKILL.md'), 'utf8')).replaceAll('\r\n', '\n')
       assert.match(entry, /^---\nname: [a-z0-9-]+\ndescription: .+\n/)
       for (const file of await markdownFiles(directory)) {
-        const contents = await readFile(file, 'utf8')
+        const contents = (await readFile(file, 'utf8')).replaceAll('\r\n', '\n')
         for (const match of contents.matchAll(/\]\(([^)]+)\)/g)) {
           const link = match[1]!
           if (/^(https?:|#)/.test(link)) continue
@@ -52,7 +54,7 @@ test.group('consumer skills', () => {
     const sources = new Map<string, string>()
     const origins = new Map<string, string>()
     for (const file of await markdownFiles(skillsRoot)) {
-      const contents = await readFile(file, 'utf8')
+      const contents = (await readFile(file, 'utf8')).replaceAll('\r\n', '\n')
       for (const match of contents.matchAll(/```ts\n([\s\S]*?)\n```/g)) {
         const path = resolve(root, `.skill_example_${sources.size}.ts`)
         sources.set(path, match[1]!)
@@ -89,9 +91,9 @@ test.group('consumer skills', () => {
     const host = ts.createCompilerHost(options)
     const originalGetSourceFile = host.getSourceFile.bind(host)
     const originalFileExists = host.fileExists.bind(host)
-    host.fileExists = (file) => sources.has(file) || originalFileExists(file)
+    host.fileExists = (file) => sources.has(resolve(file)) || originalFileExists(file)
     host.getSourceFile = (file, languageVersion, onError, shouldCreateNewSourceFile) => {
-      const source = sources.get(file)
+      const source = sources.get(resolve(file))
       return source === undefined
         ? originalGetSourceFile(file, languageVersion, onError, shouldCreateNewSourceFile)
         : ts.createSourceFile(file, source, languageVersion, true)

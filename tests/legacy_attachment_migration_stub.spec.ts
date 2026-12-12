@@ -24,7 +24,7 @@ test.group('legacy attachment migration stub', () => {
         timestamp: 1700000000000,
       }),
       {
-        destination: '/app/database/scripts/1700000000000_migrate_v5_attachments.ts',
+        destination: join('/app/database/scripts', '1700000000000_migrate_v5_attachments.ts'),
         defaultDisk: 's3',
       }
     )
@@ -71,8 +71,8 @@ test.group('legacy attachment migration stub', () => {
     assert.equal(generated[0]?.root, stubsRoot)
     assert.equal(generated[0]?.path, 'migrations/legacy_attachment_migration.stub')
     assert.equal(generated[0]?.state.defaultDisk, 's3')
-    assert.match(String(generated[0]?.state.destination), /^\/app\/database\/scripts\/\d+_migrate_v5_attachments\.ts$/)
-    assert.match(messages[0] ?? '', /^Created \/app\/database\/scripts\//)
+    assert.match(String(generated[0]?.state.destination).replaceAll('\\', '/'), /^\/app\/database\/scripts\/\d+_migrate_v5_attachments\.ts$/)
+    assert.match((messages[0] ?? '').replaceAll('\\', '/'), /^Created \/app\/database\/scripts\//)
   })
 
   test('uses the resolved attachment configuration disk when --disk is omitted', async ({ assert }) => {

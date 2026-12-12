@@ -19,7 +19,7 @@ test.group('Documentation examples', () => {
   test('typechecks complete variant and event examples against public exports', async ({ assert }) => {
     const sources = new Map<string, string>()
     for (const guide of ['variants', 'events']) {
-      const contents = await readFile(resolve(root, `docs/guide/${guide}.md`), 'utf8')
+      const contents = (await readFile(resolve(root, `docs/guide/${guide}.md`), 'utf8')).replaceAll('\r\n', '\n')
       for (const match of contents.matchAll(/```ts \[([^\]]+)\]\n([\s\S]*?)\n```/g)) {
         sources.set(resolve(root, '.documentation_examples', match[1]!), match[2]!)
       }
@@ -34,9 +34,9 @@ test.group('Documentation examples', () => {
     const read = host.readFile.bind(host)
     const exists = host.fileExists.bind(host)
     const directoryExists = host.directoryExists?.bind(host)
-    host.readFile = (file) => sources.get(file) ?? read(file)
-    host.fileExists = (file) => sources.has(file) || exists(file)
-    host.directoryExists = (directory) => [...sources.keys()].some((file) => file.startsWith(directory + sep)) || directoryExists?.(directory) === true
+    host.readFile = (file) => sources.get(resolve(file)) ?? read(file)
+    host.fileExists = (file) => sources.has(resolve(file)) || exists(file)
+    host.directoryExists = (directory) => [...sources.keys()].some((file) => file.startsWith(resolve(directory) + sep)) || directoryExists?.(directory) === true
     host.getSourceFile = (file, languageVersion) => {
       const source = host.readFile(file)
       return source === undefined ? undefined : ts.createSourceFile(file, source, languageVersion, true)
@@ -46,7 +46,7 @@ test.group('Documentation examples', () => {
   }).timeout(60_000)
 
   test('the first Lucid thumbnail example selects a persistence store', async ({ assert }) => {
-    const guide = await readFile(resolve(root, 'docs/guide/variants.md'), 'utf8')
+    const guide = (await readFile(resolve(root, 'docs/guide/variants.md'), 'utf8')).replaceAll('\r\n', '\n')
     const source = /```ts \[config\/attachment.ts\]\n([\s\S]*?)\n```/.exec(guide)![1]!
     const { default: config } = await importExample(source)
     const resolved: ResolvedAttachmentConfig = await config.resolver({ makePath: (path: string) => resolve(root, path) })
@@ -55,7 +55,7 @@ test.group('Documentation examples', () => {
   })
 
   test('the generated thumbnail recipe really resizes the image', async ({ assert }) => {
-    const stub = await readFile(resolve(root, 'stubs/config/attachment.stub'), 'utf8')
+    const stub = (await readFile(resolve(root, 'stubs/config/attachment.stub'), 'utf8')).replaceAll('\r\n', '\n')
     const source = stub.slice(stub.indexOf('import ')).replace(
       /  \/\/ converters: \{\n[\s\S]*?\n  \/\/ \},/,
       (block) => block.replace(/^  \/\/ /gm, '  '),

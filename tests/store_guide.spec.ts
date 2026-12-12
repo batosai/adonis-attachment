@@ -13,7 +13,7 @@ import {
 const root = fileURLToPath(new URL('../../', import.meta.url))
 
 async function guideSources() {
-  const contents = await readFile(join(root, 'docs/guide/creating-a-store.md'), 'utf8')
+  const contents = (await readFile(join(root, 'docs/guide/creating-a-store.md'), 'utf8')).replaceAll('\r\n', '\n')
   return new Map(
     [...contents.matchAll(/```ts \[([^\]]+)\]\n([\s\S]*?)\n```/g)].map(
       (match) => [resolve(root, match[1]!), match[2]!] as const,
@@ -41,10 +41,10 @@ test.group('Creating a store guide', () => {
     const originalRead = host.readFile.bind(host)
     const originalExists = host.fileExists.bind(host)
     const originalDirectoryExists = host.directoryExists?.bind(host)
-    host.readFile = (file) => sources.get(file) ?? originalRead(file)
-    host.fileExists = (file) => sources.has(file) || originalExists(file)
+    host.readFile = (file) => sources.get(resolve(file)) ?? originalRead(file)
+    host.fileExists = (file) => sources.has(resolve(file)) || originalExists(file)
     host.directoryExists = (directory) =>
-      [...sources.keys()].some((file) => file.startsWith(directory + sep)) ||
+      [...sources.keys()].some((file) => file.startsWith(resolve(directory) + sep)) ||
       originalDirectoryExists?.(directory) === true
     host.getSourceFile = (file, languageVersion) => {
       const source = host.readFile(file)

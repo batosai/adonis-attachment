@@ -4,21 +4,22 @@ description: Use when adding file or image upload to an AdonisJS Lucid model wit
 metadata:
   package: "@jrmc/adonis-attachment"
   major-version: "5"
-  version: "2026-11-14.1"
+  version: "2026-12-12.1"
 ---
 
 # AdonisJS Attachment — core usage
 
 `@jrmc/adonis-attachment` turns any field on a Lucid model into an attachment data type. Files are stored through `@adonisjs/drive`, metadata is saved as JSON in the column, and the package handles persistence, replacement and deletion automatically via model hooks.
 
-Full documentation: https://adonis-attachment.jrmc.dev
+Full documentation: https://v5.adonis-attachment.jrmc.dev
 
 ## Installation
 
 Requires `@adonisjs/drive` (install and configure it first if missing).
 
 ```sh
-node ace add @jrmc/adonis-attachment
+npm install @jrmc/adonis-attachment@5
+node ace configure @jrmc/adonis-attachment
 ```
 
 Image variants require `sharp` (optional peer dependency):
@@ -213,7 +214,7 @@ declare module '@jrmc/adonis-attachment' {
 }
 ```
 
-For variants, converters (image/video/PDF/document thumbnails, blurhash), queue, events and regeneration, see the `adonis-attachment-variants` skill or https://adonis-attachment.jrmc.dev/guide/converters/autodetect.html
+For variants, converters (image/video/PDF/document thumbnails, blurhash), queue, events and regeneration, see the `adonis-attachment-variants` skill or https://v5.adonis-attachment.jrmc.dev/guide/converters/autodetect.html
 
 ## Error handling
 

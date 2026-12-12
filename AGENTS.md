@@ -4,7 +4,7 @@ This file provides guidance to AI coding agents (Claude Code, Cursor, Codex...) 
 
 ## Project
 
-`@jrmc/adonis-attachment` is an AdonisJS 6/7 package (ESM, Node >= 20.12) that turns Lucid model fields into attachment data types, with variant generation (image resize, blurhash, video/PDF/document thumbnails). Docs live in `docs/` (VitePress) and are published at https://adonis-attachment.jrmc.dev.
+`@jrmc/adonis-attachment` is an AdonisJS 6/7 package (ESM, Node >= 20.12) that turns Lucid model fields into attachment data types, with variant generation (image resize, blurhash, video/PDF/document thumbnails). Docs live in `docs/` (VitePress) and are published at https://v5.adonis-attachment.jrmc.dev.
 
 ## Commands
 

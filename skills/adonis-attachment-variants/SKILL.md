@@ -4,14 +4,14 @@ description: Use when configuring or debugging variants and converters with @jrm
 metadata:
   package: "@jrmc/adonis-attachment"
   major-version: "5"
-  version: "2026-11-14.1"
+  version: "2026-12-12.1"
 ---
 
 # AdonisJS Attachment — variants & converters
 
 Variants are derived files (thumbnails, resized images, previews) generated from an attachment. They are declared as **converters** in `config/attachment.ts`, generated asynchronously in a queue after save (for variants listed in the decorator's `variants` option) or on the fly by the attachments route.
 
-Full documentation: https://adonis-attachment.jrmc.dev
+Full documentation: https://v5.adonis-attachment.jrmc.dev
 
 ## Configuration
 

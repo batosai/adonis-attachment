@@ -4,14 +4,14 @@ description: Use when upgrading @jrmc/adonis-attachment between major versions (
 metadata:
   package: "@jrmc/adonis-attachment"
   major-version: "5"
-  version: "2026-11-14.1"
+  version: "2026-12-12.1"
 ---
 
 # AdonisJS Attachment — version migrations
 
 Breaking changes per major version of `@jrmc/adonis-attachment`. Apply every section between the installed version and the target version, in order.
 
-Changelog: https://adonis-attachment.jrmc.dev/changelog.html
+Changelog: https://v5.adonis-attachment.jrmc.dev/changelog.html
 
 ## v4 → v5
 
@@ -138,8 +138,8 @@ await user.avatar.toJSON()  // now
 
 ## Coming from attachment-advanced (AdonisJS 5)
 
-`@jrmc/adonis-attachment` is the AdonisJS 6/7 successor of `attachment-advanced`. There is no automated migration: reinstall via `node ace add @jrmc/adonis-attachment`, recreate the converter config in `config/attachment.ts` (current structure above), keep the database columns in JSON type, and verify the stored JSON structure against https://adonis-attachment.jrmc.dev/structure-data-json.html
+`@jrmc/adonis-attachment` is the AdonisJS 6/7 successor of `attachment-advanced`. There is no automated migration: install with `npm install @jrmc/adonis-attachment@5` and run `node ace configure @jrmc/adonis-attachment`, recreate the converter config in `config/attachment.ts` (current structure above), keep the database columns in JSON type, and verify the stored JSON structure against https://v5.adonis-attachment.jrmc.dev/structure-data-json.html
 
 ## Database structure reference
 
-The JSON stored per attachment contains `name`, `originalName`, `extname`, `size`, `mimeType`, `path`, `meta` (dimension, gps, orientation, date...), optional `url`, and a `variants` array (each with `key`, `folder`, `name`, `path`, `meta`, optional `blurhash`). Details and full samples: https://adonis-attachment.jrmc.dev/structure-data-json.html
+The JSON stored per attachment contains `name`, `originalName`, `extname`, `size`, `mimeType`, `path`, `meta` (dimension, gps, orientation, date...), optional `url`, and a `variants` array (each with `key`, `folder`, `name`, `path`, `meta`, optional `blurhash`). Details and full samples: https://v5.adonis-attachment.jrmc.dev/structure-data-json.html

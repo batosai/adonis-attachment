@@ -3,7 +3,8 @@
 Basic sample, user avatar
 
 ```sh
-node ace add @jrmc/adonis-attachment
+npm install @jrmc/adonis-attachment@5
+node ace configure @jrmc/adonis-attachment
 ```
 
 

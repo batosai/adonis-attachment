@@ -540,6 +540,6 @@ export default defineConfig({
   },
 
   sitemap: {
-    hostname: 'https://adonis-attachment.jrmc.dev/'
+    hostname: 'https://v5.adonis-attachment.jrmc.dev/'
   }
 })

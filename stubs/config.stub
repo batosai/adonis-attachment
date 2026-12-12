@@ -6,7 +6,7 @@ import { defineConfig } from '@jrmc/adonis-attachment'
 // import sharp from 'sharp'
 
 /**
- * Documentation: https://adonis-attachment.jrmc.dev/guide/essentials/configuration
+ * Documentation: https://v5.adonis-attachment.jrmc.dev/guide/essentials/configuration
  */
 
 const attachmentConfig = defineConfig({
@@ -89,7 +89,7 @@ const attachmentConfig = defineConfig({
        * pdf : @jrmc/adonis-attachment/converters/pdf_thumbnail_converter
        * document : @jrmc/adonis-attachment/converters/document_thumbnail_converter
        * video : @jrmc/adonis-attachment/converters/video_thumbnail_converter
-       * create your custom converter : https://adonis-attachment.jrmc.dev/guide/advanced_usage/custom-converter
+       * create your custom converter : https://v5.adonis-attachment.jrmc.dev/guide/advanced_usage/custom-converter
        */
       // converter: () => import('@jrmc/adonis-attachment/converters/autodetect_converter'),
 

@@ -1,14 +1,14 @@
 # AdonisJS attachment
 
-This package is currently development and will replace [attachment-advanced](https://github.com/batosai/attachment-advanced) for AdonisJS 6.
-> Ready for AdonisJS 7 🎉
+**Adonis Attachment v5** remains maintained and supports AdonisJS 6 and 7.
 
+**Adonis Attachment v6** requires AdonisJS 7 or later. See the [v6 documentation](https://adonis-attachment.jrmc.dev/) and the [migration guide](https://adonis-attachment.jrmc.dev/migration/from-v5).
 
 ## Links
 
-[View documentation](https://adonis-attachment.jrmc.dev/)
+[View documentation](https://v5.adonis-attachment.jrmc.dev/)
 
-[ChangeLog](https://adonis-attachment.jrmc.dev/changelog.html)
+[ChangeLog](https://v5.adonis-attachment.jrmc.dev/changelog.html)
 
 Project sample : [adonis-starter-kit](https://github.com/batosai/adonis-starter-kit)
 
@@ -40,7 +40,8 @@ Project sample : [adonis-starter-kit](https://github.com/batosai/adonis-starter-
 Install and configure the package:
 
 ```sh
-node ace add @jrmc/adonis-attachment
+npm install @jrmc/adonis-attachment@5
+node ace configure @jrmc/adonis-attachment
 ```
 
 ## Agent skills
@@ -90,4 +91,4 @@ class UsersController {
 <img src="{{ await user.avatar.getUrl() }}" loading="lazy" alt="" />
 ```
 
-Read [documentation](https://adonis-attachment.jrmc.dev/) for advanced usage(thumbnail video/pdf/doc, create from buffer/base64...)
+Read [documentation](https://v5.adonis-attachment.jrmc.dev/) for advanced usage(thumbnail video/pdf/doc, create from buffer/base64...)

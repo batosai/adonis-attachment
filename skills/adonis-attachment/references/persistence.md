@@ -5,7 +5,7 @@ Keep `storage` configured. Select a custom `store` object/factory, or `store: fa
 for application-owned persistence. Lucid is never detected automatically.
 
 For a step-by-step class and factory example, see the
-[Creating a store guide](https://next.adonis-attachment.jrmc.dev/guide/creating-a-store).
+[Creating a store guide](https://adonis-attachment.jrmc.dev/guide/creating-a-store).
 Its in-memory example is for learning; use shared persistent data for real applications
 and external workers. A `fromApp(app, context)` factory can resolve the application's
 ORM client. Do not resolve `jrmc.attachment` inside that factory (it depends on this config);

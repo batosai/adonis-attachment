@@ -8,7 +8,7 @@
 ## Install
 
 ```sh
-node ace add @jrmc/adonis-attachment@next
+node ace add @jrmc/adonis-attachment
 ```
 
 The `add` command runs the configure hook, which:

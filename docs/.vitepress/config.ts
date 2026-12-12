@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 const docsRoot = fileURLToPath(new URL('..', import.meta.url))
 const distRoot = resolve(docsRoot, '.vitepress/dist')
-const siteUrl = 'https://next.adonis-attachment.jrmc.dev'
+const siteUrl = 'https://adonis-attachment.jrmc.dev'
 const markdownMirrors: Record<string, string> = {
   'index.md':
     'Adonis Attachment provides attachment primitives for AdonisJS 7 and standalone TypeScript applications. It separates file creation, storage, persistence, and background processing, so each integration remains optional.',

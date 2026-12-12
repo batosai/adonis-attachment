@@ -3,4 +3,4 @@ Allow: /
 
 Content-Signal: ai-train=no, search=yes, ai-input=no
 
-Sitemap: https://next.adonis-attachment.jrmc.dev/sitemap.xml
+Sitemap: https://adonis-attachment.jrmc.dev/sitemap.xml

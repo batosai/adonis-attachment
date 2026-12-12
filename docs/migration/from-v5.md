@@ -41,7 +41,7 @@ v6 package upgrade described in the selected path below. When you approve it, in
 release with:
 
 ```sh
-npm install @jrmc/adonis-attachment@next
+npm install @jrmc/adonis-attachment
 ```
 
 ## Path A: migrate JSON data to tables

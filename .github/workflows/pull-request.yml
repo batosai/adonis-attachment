@@ -1,0 +1,26 @@
+name: notify on Pull Request
+
+on:
+  pull_request_target:
+    types: [opened, edited, closed]
+
+permissions: {}
+
+jobs:
+  notify-telegram:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send Telegram Notification
+        uses: appleboy/telegram-action@68ac04bda0e0f4755e24649161566b4b6732cc83 # v1.1.2
+        with:
+          token: ${{ secrets.BOT_TOKEN }}
+          to: ${{ secrets.CHAT_ID }}
+          message: |
+            Repository: ${{ github.repository }}
+            Event Type: ${{ github.event_name }}
+            Action: ${{ github.event.action }}
+            User: ${{ github.event.sender.login }}
+
+            Pull Request Title: ${{ github.event.pull_request.title }}
+            Pull Request URL: ${{ github.event.pull_request.html_url }}

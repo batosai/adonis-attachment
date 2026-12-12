@@ -134,3 +134,6 @@ dist
 # vitepress
 docs/.vitepress/dist
 docs/.vitepress/cache
+
+deploy.config.json
+Caddyfile

@@ -127,8 +127,8 @@ async function imageExif(buffer: Buffer) {
 
     if (tags.icc['Image Width'] && tags.icc['Image Height']) {
       data.dimension = {
-        width: parseInt(tags.icc['Image Width'].value),
-        height: parseInt(tags.icc['Image Height'].value),
+        width: parseInt(String(tags.icc['Image Width'].value)),
+        height: parseInt(String(tags.icc['Image Height'].value)),
       }
     }
   }

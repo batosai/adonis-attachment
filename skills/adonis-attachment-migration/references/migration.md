@@ -253,6 +253,9 @@ v5 key-based routes, manual variant insertion/deletion and all v5 overloads are 
 The built-in blob-ID route cannot resolve JSON fields; use storage URLs or an authorized
 owner-based route and omit `router.attachments()` for JSON-only apps.
 
+Reads keep their v5 names on `/legacy`: `getBytes()`, `getBuffer()` and `getStream()`.
+`getStream()` requires 6.1.0 or later.
+
 ## Keep a JSON collection
 
 Use `/legacy` `@attachments()` with `Attachment[] | null`, without `@column()`. Keep the
@@ -360,6 +363,7 @@ collection links or violate singular uniqueness. Do not delete originals during 
 | Global file options | `defaults`, overridden by decorator then manager call |
 | `serializeAs`, automatic attachment JSON | Explicit application response/view data |
 | `avatar.getUrl()` / `getVariant()` | Use table `avatar.getUrl(key?)` for public URLs (`string \| null`); use `variants()` for blob metadata. Opt into `{ fallback: 'original' }` only for absent variant records. Verify the installed beta exposes `getUrl`. |
+| `avatar.getBytes()` / `getBuffer()` / `getStream()` | Same methods on the blob model: `(await user.avatar.get())?.attachment`. For plain data, `attachmentService.read()` / `readStream()`. Prefer streams for large files. Requires 6.1.0 or later. |
 | `router.attachments()` | Explicit `router.attachments()` with defaultDisk or allowed disks and native middleware |
 | V5 queue callbacks | Memory `onFailure`, or named connections and external job processor |
 | `RegenerateService` | `/lucid` `AttachmentRegenerator` or relation `regenerateVariants()` |

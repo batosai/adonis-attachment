@@ -69,7 +69,9 @@ same reference checks in your application.
 
 ::: tip Reading the file back
 Rebuild an `Attachment`-shaped object from your columns and pass it to
-`AttachmentService.read(attachment)` to get the bytes.
+`attachmentService.read(attachment)` to get the bytes, or to
+`attachmentService.readStream(attachment)` for large files. Import `attachmentService`
+from the package root.
 :::
 
 ## Shared lifecycle contracts

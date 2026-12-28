@@ -351,8 +351,8 @@ or timeout overrides that shared value.
 ## Generate them
 
 Run this low-level orchestration after the application has booted. The root
-`attachmentService` export only exposes URL methods; resolve the full service from
-the container for reading, creating, and deleting files.
+`attachmentService` export only exposes read and URL methods; resolve the full service from
+the container for creating and deleting files.
 
 `VariantGenerationService` reads the original and writes each generated file. On its own,
 it produces `Attachment` values but doesn't record them anywhere.

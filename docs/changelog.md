@@ -3,6 +3,62 @@
 New features, changes, and fixes in Adonis Attachment v6.
 For earlier versions, see the [v5 changelog](https://adonis-attachment.jrmc.dev/changelog).
 
+## 6.1.0
+
+Read stored files directly from Lucid models, as in v5. This release is backward compatible
+with 6.0.0 and requires no database migration.
+
+### Added
+
+- `AttachmentModel` provides `getBytes()`, `getBuffer()` and `getStream()`, for originals,
+  variants and collection items.
+- The root `attachmentService` exposes `read()` and `readStream()` for any plain `Attachment`,
+  without resolving the full service from the container.
+- The `/legacy` `Attachment` provides `getStream()` again, as in v5.
+
+```ts
+const link = await user.avatar.get()
+
+const buffer = await link?.attachment.getBuffer() // whole file in memory
+const stream = await link?.attachment.getStream() // preferred for large files
+```
+
+### Changed
+
+- The `/legacy` `Attachment.getBuffer()` no longer copies the file in memory.
+
+### Documentation
+
+- Added [Reading file contents](/guide/lucid#reading-file-contents), which compares in-memory
+  and streaming reads, including how each reports errors.
+- Updated the [v5 migration guide](/migration/from-v5#update-file-reads) and the agent skills
+  with the new read methods.
+
+> Released at *2026-12-28*
+
+## 6.0.0
+
+First stable release of v6, now published under the `latest` npm tag. The package code is
+unchanged since beta.7: applications already on that version need no changes.
+
+### Upgrading from v5
+
+v6 is a breaking release and requires AdonisJS 7 and Node.js 24. The main changes are:
+
+- Lucid attachments are stored in dedicated tables through `/lucid` relations. Existing JSON
+  columns remain supported through [`/legacy`](/guide/legacy).
+- Storage, store and queue are configured separately. Drive, Lucid and Adonis Queue are optional.
+- File-serving routes are declared explicitly with `router.attachments()`.
+
+Follow the [v5 migration guide](/migration/from-v5) to choose a path for each field.
+The beta sections below detail the changes made during the v6 beta cycle.
+
+### Documentation
+
+- Updated the installation instructions, README and agent skills for the stable release.
+
+> Released at *2026-12-12*
+
 ## 6.0.0-beta.7
 
 ### Fixed

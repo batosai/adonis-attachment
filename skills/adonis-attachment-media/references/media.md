@@ -225,7 +225,7 @@ Without Lucid, use a custom store with a repository and a variant-persistence fa
 (`variants(service, converters, context)`). Persist `VariantGenerationService.generateAll()` results; rollback
 must clean new files, and regeneration must replace rows and clean old files after commit.
 Resolve the full service for that generator with `await app.container.make('jrmc.attachment')`;
-the root `attachmentService` facade only exposes URL methods, not create/read/remove.
+the root `attachmentService` facade only exposes read and URL methods, not create/remove.
 `jobHandler` overrides automatic memory processing. Store capabilities supply the default processor.
 
 ## Regeneration, events, and diagnosis

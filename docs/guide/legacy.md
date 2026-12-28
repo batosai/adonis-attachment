@@ -204,7 +204,8 @@ updates/deletes bypass model hooks and are not supported attachment operations.
 `user.serialize()` automatically includes the avatar, `meta`, and variants under their
 keys (for example `avatar.thumbnail`), with precomputed URLs when enabled. `serializeAs`,
 `serializeAs: null`, custom `serialize(value, field, model)` and Lucid field cherry-picking
-are supported. File reads use `getBytes()`/`getBuffer()`; signed URLs use
+are supported. File reads use `getBytes()`/`getBuffer()`, or `getStream()` for large files
+(see [In memory or streaming](/guide/lucid#in-memory-or-streaming)); signed URLs use
 `getSignedUrl(options)` or `getSignedUrl('thumbnail', options)`.
 The [File URLs reference](/guide/urls#legacy-json-fields) groups these methods, precomputed
 URLs, storage requirements and their differences from application route URLs.

@@ -163,6 +163,23 @@ forwarded to that storage backend. Authorize the caller before issuing a signed 
 It does not precompute signed URLs. Local storage needs `baseUrl` for direct public URLs;
 otherwise use the built-in public route or an authorized application route.
 
+Read file contents from the blob model of a relation link:
+
+```ts
+import type { AttachmentRelation } from '@jrmc/adonis-attachment/lucid'
+
+declare const user: { avatar: AttachmentRelation }
+
+const link = await user.avatar.get()
+const contents = await link?.attachment.getBuffer() // whole file in memory
+const stream = await link?.attachment.getStream() // large files
+```
+
+`getBytes()` returns a `Uint8Array`. For plain data use root `attachmentService.read(attachment)`
+or `readStream(attachment)`. These methods require 6.1.0 or later.
+Consume streams with `pipeline()`: errors can surface on the stream after the promise resolves.
+Authorize the caller before returning private contents.
+
 For Edge, pass the computed URL to the view. For JSON/Inertia, return an explicit object.
 Do not use v5's `getVariant()`, `getKeyId()`,
 `serializeAs`, or direct property assignment on table relations. The separate `/legacy`

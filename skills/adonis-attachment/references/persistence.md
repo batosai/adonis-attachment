@@ -53,8 +53,9 @@ For replacement, write to a new unique path, commit the new reference, then remo
 file when unreferenced. A shared path with `rename: false` is not rollback-safe automatically
 outside Lucid. Deletion, reference counts, variants, and retries belong to the application.
 
-The root `attachmentService` export is a URL facade, not the full persistence service.
-Resolve `const service = await app.container.make('jrmc.attachment')` for read, remove,
+The root `attachmentService` export is a read and URL facade, not the full persistence service.
+Use its `read(attachment)` or `readStream(attachment)` for file contents (6.1.0 or later).
+Resolve `const service = await app.container.make('jrmc.attachment')` for create, remove,
 scheduling, and low-level variant generation. This container binding is typed by the package.
 
 Queue only after committing the record. `variants` on a manager call does not automatically

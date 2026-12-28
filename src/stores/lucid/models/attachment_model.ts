@@ -5,11 +5,14 @@
  * @copyright Jeremy Chaufourier <jeremy@chaufourier.fr>
  */
 
+import type { Readable } from 'node:stream'
+
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import type { DateTime } from 'luxon'
 
 import type { Attachment } from '../../../core/attachment.js'
 import type { AttachmentMetadata } from '../../../media/media_metadata.js'
+import { resolveAttachmentService } from '../resolve_attachment_service.js'
 import { attachmentDateTime } from './attachment_date_time.js'
 import { consumeAttachmentUuid } from './attachment_uuid.js'
 
@@ -85,6 +88,25 @@ export class AttachmentModel extends BaseModel {
 
   @attachmentDateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime
+
+  /** Loads the whole file into memory. Prefer `getStream()` for large files. */
+  async getBytes(): Promise<Uint8Array> {
+    const service = await resolveAttachmentService()
+    return service.read(this.toAttachment())
+  }
+
+  /** Loads the whole file into memory. Prefer `getStream()` for large files. */
+  async getBuffer(): Promise<Buffer> {
+    const bytes = await this.getBytes()
+    // Wrap the same memory: Buffer.from(bytes) would copy the entire file.
+    return Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+  }
+
+  /** Opens a stream on the file. Storage errors may also be emitted by the stream itself. */
+  async getStream(): Promise<Readable> {
+    const service = await resolveAttachmentService()
+    return service.readStream(this.toAttachment())
+  }
 
   toAttachment(): Attachment {
     return {

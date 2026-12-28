@@ -1,3 +1,5 @@
+import type { Readable } from "node:stream";
+
 import {
   AttachmentDraft,
   type Attachment as FileAttachment,
@@ -74,7 +76,13 @@ export class Attachment {
     return this.#service.read(this.file());
   }
   async getBuffer(): Promise<Buffer> {
-    return Buffer.from(await this.getBytes());
+    const bytes = await this.getBytes();
+    // Wrap the same memory: Buffer.from(bytes) would copy the entire file.
+    return Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  }
+  /** Prefer this over `getBytes()` and `getBuffer()` for large files. */
+  async getStream(): Promise<Readable> {
+    return this.#service.readStream(this.file());
   }
   /** Discards an unsaved attachment and releases its temporary source. */
   async discard(): Promise<void> {

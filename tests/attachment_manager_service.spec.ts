@@ -5,12 +5,14 @@
  * @copyright Jeremy Chaufourier <jeremy@chaufourier.fr>
  */
 
+import { Readable } from 'node:stream'
+import { buffer } from 'node:stream/consumers'
 import { test } from '@japa/runner'
 import { setApp } from '@adonisjs/core/services/app'
 import type { ApplicationService } from '@adonisjs/core/types'
 
 import { attachmentManager, attachmentService } from '../index.js'
-import { AttachmentDraft } from '../src/core/attachment.js'
+import { AttachmentDraft, type Attachment } from '../src/core/attachment.js'
 import { AttachmentManager } from '../src/sources/attachment_manager.js'
 
 test.group('attachmentManager service', () => {
@@ -53,7 +55,16 @@ test.group('attachmentManager service', () => {
   })
 
   test('resolves the typed attachment service lazily from the Adonis container', async ({ assert }) => {
+    const failure = new Error('disk unavailable')
     const service = {
+      async read(attachment: Attachment) {
+        if (attachment.disk === 'broken') throw failure
+        return new TextEncoder().encode(`${attachment.disk}:${attachment.path}`)
+      },
+      async readStream(attachment: Attachment) {
+        if (attachment.disk === 'broken') throw failure
+        return Readable.from([Buffer.from(`stream:${attachment.disk}`)])
+      },
       async getUrl() {
         return 'https://cdn.example.test/file.txt'
       },
@@ -71,7 +82,7 @@ test.group('attachmentManager service', () => {
       },
     } as never)
 
-    const url = await attachmentService.getUrl({
+    const attachment: Attachment = {
       id: 'attachment-id',
       disk: 'fs',
       name: 'file.txt',
@@ -80,8 +91,19 @@ test.group('attachmentManager service', () => {
       size: 4,
       extname: 'txt',
       mimeType: 'text/plain',
-    })
+    }
+    const url = await attachmentService.getUrl(attachment)
 
     assert.equal(url, 'https://cdn.example.test/file.txt')
+
+    // The proxy caches the resolved service, so reads are checked in the same test.
+    assert.equal(new TextDecoder().decode(await attachmentService.read(attachment)), 'fs:file.txt')
+    assert.equal((await buffer(await attachmentService.readStream(attachment))).toString(), 'stream:fs')
+
+    const broken = { ...attachment, disk: 'broken' }
+    for (const read of [() => attachmentService.read(broken), () => attachmentService.readStream(broken)]) {
+      const error = await read().then(() => undefined, (reason: unknown) => reason)
+      assert.strictEqual(error, failure)
+    }
   })
 })

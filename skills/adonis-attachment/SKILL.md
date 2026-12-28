@@ -51,7 +51,9 @@ exports the helpers before using them.
   entry points; use package exports in consuming applications.
   For advanced direct instantiation, storage classes remain root exports or available from
   `/storages/local-file` and `/storages/adonis-drive`.
-- Root `attachmentService` exposes URL methods only. For read/remove/scheduling use the
+- Root `attachmentService` exposes `read()`, `readStream()` and URL methods. `AttachmentModel`
+  (`link.attachment`) offers `getBytes()`, `getBuffer()` and `getStream()`. These read
+  methods require 6.1.0 or later. For create/remove/scheduling use the
   typed full service from `await app.container.make('jrmc.attachment')` inside the booted app.
 - Root `createFrom*` returns an `AttachmentDraft`, not a written file. Use `draft.persist()`
   manually, or stage it with relation methods and save the owner. Do not assign a draft

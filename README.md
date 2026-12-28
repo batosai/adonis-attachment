@@ -141,6 +141,19 @@ Submit a `multipart/form-data` request with an `avatar` file to `/users/:id/avat
 
 With a store selected, declare `router.attachments()` in `start/routes.ts` to serve `GET /attachments/:id/:name?` from the configured default disk. No route is registered automatically. This route is public; see [serving files](https://adonis-attachment.jrmc.dev/guide/serving-files) for protected attachments. Add your application's authentication, authorization, and CSRF handling to the upload route.
 
+### Read a stored file
+
+```ts
+const link = await user.avatar.get();
+
+if (link) {
+  const buffer = await link.attachment.getBuffer(); // or getBytes(): whole file in memory
+  const stream = await link.attachment.getStream(); // preferred for large files
+}
+```
+
+For plain attachment data, use `attachmentService.read(attachment)` or `attachmentService.readStream(attachment)` from the package root. See [reading file contents](https://adonis-attachment.jrmc.dev/guide/lucid#reading-file-contents).
+
 ## Go further
 
 - [Creating a store](https://adonis-attachment.jrmc.dev/guide/creating-a-store): build a custom data adapter and its factory.

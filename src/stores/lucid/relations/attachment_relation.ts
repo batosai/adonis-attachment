@@ -5,7 +5,6 @@
  * @copyright Jeremy Chaufourier <jeremy@chaufourier.fr>
  */
 
-import app from "@adonisjs/core/services/app";
 import type { LucidRow, LucidModel } from "@adonisjs/lucid/types/model";
 import { afterAttachmentRollback } from "../persistence/attachment_transaction.js";
 import type { AttachmentLifecycleService } from "../../../core/attachment_lifecycle_service.js";
@@ -17,8 +16,8 @@ import type {
   CreateAttachmentInput,
 } from "../../../core/attachment.js";
 import type { AttachmentPersistenceOptions } from "../../../core/attachment_options.js";
-import type { AttachmentService } from "../../../core/attachment_service.js";
 import type { AttachmentOwner } from "./attachment_owner.js";
+import { resolveAttachmentService } from "../resolve_attachment_service.js";
 import { AttachmentLinkModel } from "../models/attachment_link_model.js";
 import { AttachmentModel } from "../models/attachment_model.js";
 import { LucidAttachmentLifecycleService } from "../persistence/lucid_attachment_lifecycle_service.js";
@@ -511,8 +510,4 @@ async function createLifecycle(row: AttachmentRelationRow, _definition: Relation
   return new LucidAttachmentLifecycleService(await resolveAttachmentService(), new LucidAttachmentStore(
     AttachmentModel, row.$trx ? { client: row.$trx } : {},
   ));
-}
-
-async function resolveAttachmentService(): Promise<AttachmentService> {
-  return (await app.container.make("jrmc.attachment")) as AttachmentService;
 }

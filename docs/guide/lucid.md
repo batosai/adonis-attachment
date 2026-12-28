@@ -476,6 +476,54 @@ const result = await new AttachmentRegenerator()
 Use `.row(user, options).run()` when a single persisted model must be regenerated. The
 `attributes` option is validated against the model's declared attachment relations.
 
+## Reading file contents
+
+`AttachmentModel`, exposed as `link.attachment`, reads its file from the disk it was stored on:
+
+```ts
+import { createWriteStream } from 'node:fs'
+import { pipeline } from 'node:stream/promises'
+
+const link = await user.avatar.get()
+
+if (link) {
+  const bytes = await link.attachment.getBytes() // Uint8Array
+  const buffer = await link.attachment.getBuffer() // Buffer
+
+  const stream = await link.attachment.getStream() // Readable
+  await pipeline(stream, createWriteStream('/tmp/avatar.jpg'))
+}
+```
+
+Variants are `AttachmentModel` instances too, so the same methods apply to them.
+
+### In memory or streaming
+
+| | `getBytes()` / `getBuffer()` | `getStream()` |
+| --- | --- | --- |
+| Memory | The whole file | Chunks, when the storage supports streaming |
+| Use for | Small files, libraries that need all the bytes | Large files, copies, HTTP responses |
+| Errors | The promise rejects | The promise rejects, or the stream emits `error` |
+
+Consume streams with `pipeline()`, which forwards errors and closes both ends. Opening a
+missing file with local storage, for example, only fails once the stream is read.
+A storage without `readStream()`, or a Drive disk without `getStream()`, still returns a
+stream, but loads the whole file first.
+
+### From plain attachment data
+
+The root service offers the same operations for any `Attachment`, independently of Lucid:
+
+```ts
+import { attachmentService } from '@jrmc/adonis-attachment'
+
+const bytes = await attachmentService.read(attachment)
+const stream = await attachmentService.readStream(attachment)
+```
+
+Pass `model.toAttachment()` when starting from a Lucid model. Reading performs no
+authorization check: authorize the caller first.
+
 ## Reading with variants
 
 Load an owner field together with its variants through the store:

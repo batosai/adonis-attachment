@@ -5,6 +5,8 @@
  * @copyright Jeremy Chaufourier <jeremy@chaufourier.fr>
  */
 
+import type { Readable } from 'node:stream'
+
 import app from '@adonisjs/core/services/app'
 
 import type { Attachment } from '../src/core/attachment.js'
@@ -13,6 +15,14 @@ import type { AttachmentSignedUrlOptions } from '../src/core/storage.js'
 
 class AttachmentServiceProxy {
   #service: Promise<AttachmentService> | undefined
+
+  read(attachment: Attachment): Promise<Uint8Array> {
+    return this.#resolve().then((service) => service.read(attachment))
+  }
+
+  readStream(attachment: Attachment): Promise<Readable> {
+    return this.#resolve().then((service) => service.readStream(attachment))
+  }
 
   getUrl(attachment: Attachment): Promise<string | undefined> {
     return this.#resolve().then((service) => service.getUrl(attachment))
@@ -50,5 +60,5 @@ class AttachmentServiceProxy {
 
 export default new AttachmentServiceProxy() as Pick<
   AttachmentService,
-  'getUrl' | 'getSignedUrl' | 'preComputeUrl'
+  'read' | 'readStream' | 'getUrl' | 'getSignedUrl' | 'preComputeUrl'
 >

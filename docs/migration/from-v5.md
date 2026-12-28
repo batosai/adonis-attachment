@@ -360,6 +360,26 @@ Use `@attachments()` with `AttachmentCollectionRelation` for collections. The ex
 In both modes, `serializeAs` no longer applies: relation accessors are not ordinary
 Lucid columns and are not serialized automatically.
 
+#### Update file reads
+
+The v5 `Attachment` read methods are available on the v6 `AttachmentModel`, reached through
+the relation link:
+
+| v5 | v6 table-backed relation |
+| --- | --- |
+| `await user.avatar.getBytes()` | `await link.attachment.getBytes()` |
+| `await user.avatar.getBuffer()` | `await link.attachment.getBuffer()` |
+| `await user.avatar.getStream()` | `await link.attachment.getStream()` |
+
+```ts
+const link = await user.avatar.get()
+const buffer = await link?.attachment.getBuffer()
+```
+
+For plain `Attachment` data, use `attachmentService.read(attachment)` or
+`attachmentService.readStream(attachment)`. Prefer streams for large files; see
+[Reading file contents](/guide/lucid#reading-file-contents).
+
 ## Path B: keep the existing JSON columns
 
 You do **not** need to create attachment/link tables, add a lock table, or run
@@ -517,6 +537,9 @@ export default class User extends BaseModel {
 
 The column name is inferred using Lucid's naming strategy: the `avatar` field uses
 the existing `avatar` column, without any extra option.
+
+File reads keep their v5 form: `await user.avatar?.getBytes()`, `getBuffer()` and
+`getStream()`. Save a new attachment before reading it.
 
 Do not add `@column()` to `avatar`, or map another ordinary attribute to the same
 database column. The relation manages its writes transactionally; it is not part of

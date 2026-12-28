@@ -132,6 +132,8 @@ are non-durable and have no automatic retry; use `onFailure` to observe failures
 
 `user.avatar?.getUrl()` and `getUrl('thumbnail')` use storage URLs. Signed URLs use
 `getSignedUrl(options)` or `getSignedUrl('thumbnail', options)`; authorize access first.
+Read contents with `getBytes()` or `getBuffer()` (in memory), or `getStream()` for large files.
+`getStream()` requires 6.1.0 or later.
 The built-in blob-ID route does not resolve legacy references. For JSON-only/private
 apps omit `router.attachments()` and use an authorized owner-based route, or authorized signed URLs.
 Local direct URLs need a storage `baseUrl`; methods may return undefined when unsupported.

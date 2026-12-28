@@ -146,7 +146,8 @@
     "prepublishOnly": "npm run typecheck && npm test",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "release": "release-it"
   },
   "devDependencies": {
     "@adonisjs/core": "^7.7.2",
@@ -156,6 +157,7 @@
     "@japa/assert": "^4.2.0",
     "@japa/runner": "^4.5.0",
     "@libsql/sqlite3": "^0.3.1",
+    "@release-it/conventional-changelog": "^12.0.2",
     "@sentry/vue": "^11.29.0",
     "@types/luxon": "^3.7.6",
     "@types/node": "^24.19.5",
@@ -168,6 +170,7 @@
     "oracledb": "^7.0.1",
     "pg": "^8.23.1",
     "prettier": "^3.10.3",
+    "release-it": "^21.3.0",
     "sharp": "^0.35.6",
     "sqlite3": "^6.0.1",
     "tedious": "^20.6.0",
@@ -207,5 +210,30 @@
   "publishConfig": {
     "access": "public",
     "tag": "latest"
+  },
+  "release-it": {
+    "git": {
+      "requireCleanWorkingDir": true,
+      "requireUpstream": true,
+      "commitMessage": "chore(release): ${version}",
+      "tagAnnotation": "v${version}",
+      "push": true,
+      "tagName": "v${version}"
+    },
+    "github": {
+      "release": true
+    },
+    "npm": {
+      "publish": true,
+      "stage": true,
+      "skipChecks": true
+    },
+    "plugins": {
+      "@release-it/conventional-changelog": {
+        "preset": {
+          "name": "angular"
+        }
+      }
+    }
   }
 }

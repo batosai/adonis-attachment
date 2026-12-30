@@ -47,10 +47,12 @@ try {
 | `PersistedAttachmentNotFoundError` | `E_PERSISTED_ATTACHMENT_NOT_FOUND` | 404 | A variant job targets a blob that no longer exists. |
 | `CommandExecutionError` | `E_COMMAND_EXECUTION_FAILED` | 500 | An external binary exits unsuccessfully. |
 | `CommandTimeoutError` | `E_COMMAND_TIMEOUT` | 504 | An external binary exceeds its configured timeout. |
+| `HeicDecoderUnavailableError` | `E_HEIC_DECODER_UNAVAILABLE` | 500 | `heif-dec` is missing or has no HEVC decoder. |
 | `MissingOptionalDependencyError` | `E_MISSING_PACKAGE` | 500 | An enabled optional adapter cannot load its dependency. |
 
 `CommandExecutionError` and `CommandTimeoutError` are exported by
-`@jrmc/adonis-attachment/media/binaries`; the other errors in this table are exported from
+`@jrmc/adonis-attachment/media/binaries`, and `HeicDecoderUnavailableError` by
+`@jrmc/adonis-attachment/media/heic`; the other errors in this table are exported from
 the package root.
 
 ## Other stable codes

@@ -317,6 +317,8 @@ function toAutodetectOptions(binaries: AttachmentBinariesConfig | undefined) {
     ...(binaries?.pdftoppm?.timeout !== undefined ? { pdftoppmTimeout: binaries.pdftoppm.timeout } : {}),
     ...(binaries?.soffice?.command ? { officeCommand: binaries.soffice.command } : {}),
     ...(binaries?.soffice?.timeout !== undefined ? { officeTimeout: binaries.soffice.timeout } : {}),
+    ...(binaries?.heifDec?.command ? { heifDecCommand: binaries.heifDec.command } : {}),
+    ...(binaries?.heifDec?.timeout !== undefined ? { heifDecTimeout: binaries.heifDec.timeout } : {}),
   }
 }
 

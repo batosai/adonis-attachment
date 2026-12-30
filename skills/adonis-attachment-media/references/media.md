@@ -137,7 +137,7 @@ on the source. Known `metadata` supplied by the application wins over extracted 
 Extractors run in order and merge top-level fields. Dependencies load only for matching inputs.
 
 Shared paths belong in `media.binaries`: keys are `ffmpeg`, `ffprobe`, `pdftoppm`, `pdfinfo`,
-and `soffice`, each with `{ command, timeout? }`. Commands can be names on PATH or absolute
+`soffice` and `heifDec`, each with `{ command, timeout? }`. Commands can be names on PATH or absolute
 paths. Keep `timeout` in milliseconds. Do not use v5's global `bin` keys.
 For autodetect, per-converter commands/timeouts override shared binary settings.
 

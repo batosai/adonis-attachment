@@ -18,4 +18,5 @@ export type AttachmentBinariesConfig = {
   pdftoppm?: AttachmentBinaryConfig
   pdfinfo?: AttachmentBinaryConfig
   soffice?: AttachmentBinaryConfig
+  heifDec?: AttachmentBinaryConfig
 }

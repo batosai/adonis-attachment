@@ -3,6 +3,22 @@
 New features, changes, and fixes in Adonis Attachment v6.
 For earlier versions, see the [v5 changelog](https://adonis-attachment.jrmc.dev/changelog).
 
+## 6.2.0
+
+Make variants of HEIC images, such as iPhone photos. This release is backward compatible with
+6.1.0 and requires no database migration.
+
+### Added
+
+- Autodetected converters make variants of HEIC and HEIF images, such as iPhone photos, with
+  `heif-dec`. A Sharp built with HEVC support keeps decoding them itself. See
+  [HEIC images](/guide/variants#heic-images).
+- `media.binaries.heifDec`, and the `heifDecCommand` and `heifDecTimeout` converter options.
+- `@jrmc/adonis-attachment/media/heic` provides `withReadableImage()` for custom converters and
+  other reads of an original, and `isHeicDecoderAvailable()` to check a server.
+
+> Released at *2026-12-30*
+
 ## 6.1.0
 
 Read stored files directly from Lucid models, as in v5. This release is backward compatible

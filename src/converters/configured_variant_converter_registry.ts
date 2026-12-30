@@ -75,6 +75,7 @@ export class ConfiguredVariantConverterRegistry<
               ffmpegTimeout: local.timeout,
               pdftoppmTimeout: local.timeout,
               officeTimeout: local.timeout,
+              heifDecTimeout: local.timeout,
             }
           : {}),
       }

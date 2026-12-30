@@ -315,7 +315,7 @@ relations, collections, the service, signed URLs, precomputed `.url`, and legacy
 ## Media binaries
 
 Declare external media binaries once under `media.binaries`. The autodetected video, PDF,
-and office-document converters use these values. A command or timeout declared directly on
+HEIC, and office-document converters use these values. A command or timeout declared directly on
 a converter remains more specific and takes precedence.
 
 ```ts
@@ -325,6 +325,7 @@ const binaries = {
   pdftoppm: { command: '/opt/media/bin/pdftoppm', timeout: 10_000 },
   pdfinfo: { command: '/opt/media/bin/pdfinfo', timeout: 5_000 },
   soffice: { command: '/opt/media/bin/libreoffice', timeout: 20_000 },
+  heifDec: { command: '/opt/media/bin/heif-dec', timeout: 15_000 },
 }
 
 export default defineConfig({

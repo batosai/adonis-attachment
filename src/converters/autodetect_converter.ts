@@ -13,6 +13,7 @@ import {
   type CommandRunner,
 } from '../media/binaries.js'
 import { renderSharpVariantFromFile, type SharpImage, type SharpResizeOptions } from '../media/sharp.js'
+import { withReadableImage } from '../media/heic.js'
 import { MissingOptionalDependencyError } from '../errors.js'
 import { loadOptionalDependency } from '../utils/optional_dependency.js'
 
@@ -24,6 +25,8 @@ export type AutodetectConverterOptions = ConverterOptions & {
   pdftoppmTimeout?: number
   officeCommand?: string
   officeTimeout?: number
+  heifDecCommand?: string
+  heifDecTimeout?: number
   timeout?: number
 }
 
@@ -64,14 +67,20 @@ export default class AutodetectConverter extends Converter {
 
     if (attachment.mimeType.startsWith('image/')) {
       const sharp = await loadSharp()
-      const output = await renderSharpVariantFromFile({
+      const timeout = options.heifDecTimeout ?? options.timeout
+      const render = (path: string) => renderSharpVariantFromFile({
         key: 'autodetect',
         sharp,
         ...resize,
         ...(options.format ? { format: options.format } : {}),
         autoOrient: options.autoOrient ?? true,
         ...(typeof options.folder === 'string' ? { folder: options.folder } : {}),
-      }, await source.input.toFile(), attachment)
+      }, path, attachment)
+      const output = await withReadableImage(await source.input.toFile(), attachment.mimeType, render, {
+        ...(options.runner ? { runner: options.runner } : {}),
+        ...(options.heifDecCommand ? { command: options.heifDecCommand } : {}),
+        ...(timeout !== undefined ? { timeout } : {}),
+      })
       const { body, ...attributes } = output
       return { ...attributes, data: { type: 'buffer' as const, buffer: body } }
     }

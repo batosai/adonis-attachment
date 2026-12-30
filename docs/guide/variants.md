@@ -122,6 +122,7 @@ The default converter selects the implementation from the source MIME type:
 | Source | Default implementation | Requirement |
 | --- | --- | --- |
 | `image/*` | Sharp | `sharp` package |
+| `image/heic`, `image/heif` | `heif-dec`, then Sharp | `sharp` package and `heif-dec` executable |
 | `video/*` | ffmpeg frame thumbnail | `ffmpeg` executable |
 | `application/pdf` | Poppler thumbnail | `pdftoppm` executable |
 | Office documents | LibreOffice, then Poppler | `libreoffice` and `pdftoppm` executables |
@@ -138,6 +139,49 @@ For image inputs, `format` retains the v5 declaration format: use `jpeg`, `jpg`,
 The image autodetect converter applies `autoOrient: true` unless it is explicitly disabled.
 Video thumbnails support only `jpeg`, `png`, and `webp`; PDF and Office thumbnails are
 always generated as PNG.
+
+### HEIC images
+
+iPhones save photos as HEIC. The prebuilt `sharp` reads their metadata but has no HEVC
+decoder, so `heif-dec` first turns the image into a temporary upright JPEG. The original is
+stored unchanged. `heif-dec` is not needed for AV1 images, nor with a Sharp built against a
+libvips that supports HEVC.
+
+| System | Packages |
+| --- | --- |
+| Debian, Ubuntu | `libheif-examples` and `libheif-plugin-libde265` |
+| Fedora, with RPM Fusion | `libheif-tools` and `libheif-freeworld` |
+| macOS, with Homebrew | `libheif` |
+
+Without the executable or its HEVC decoder, the conversion throws
+`HeicDecoderUnavailableError`, unlike a damaged file, which throws `CommandExecutionError`.
+Check a server beforehand, for example at boot or in a health check:
+
+```ts
+import { isHeicDecoderAvailable } from '@jrmc/adonis-attachment/media/heic'
+
+if (!(await isHeicDecoderAvailable())) {
+  logger.warn('HEIC photos cannot be decoded on this server')
+}
+```
+
+A Sharp that declares HEIC support is trusted. If you built it against a system libvips, make
+sure libheif has its HEVC decoder plugin: this check does not detect a missing one.
+
+Use `withReadableImage()` wherever your own code gives an original to Sharp, such as a
+custom converter. It accepts a path or bytes, and passes other formats through unchanged:
+
+```ts
+import { withReadableImage } from '@jrmc/adonis-attachment/media/heic'
+
+const body = await withReadableImage(await input.toFile(), attachment.mimeType, (image) =>
+  sharp(image).autoOrient().resize(320).webp().toBuffer()
+)
+```
+
+The temporary image is removed once the callback settles: do not keep its path. Both functions
+accept `{ runner, command, timeout }`. The timeout is 60 seconds by default; the shared
+`media.binaries` values apply to autodetected converters only.
 
 ### Video capture time
 

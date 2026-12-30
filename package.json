@@ -91,6 +91,10 @@
       "types": "./build/src/media/binaries.d.ts",
       "default": "./build/src/media/binaries.js"
     },
+    "./media/heic": {
+      "types": "./build/src/media/heic.d.ts",
+      "default": "./build/src/media/heic.js"
+    },
     "./converters/converter": {
       "types": "./build/src/converters/converter.d.ts",
       "default": "./build/src/converters/converter.js"

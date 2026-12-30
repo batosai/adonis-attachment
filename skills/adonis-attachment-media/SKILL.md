@@ -47,6 +47,9 @@ Verify installed beta declarations before applying these newer config APIs.
   Sharp, then EXIF where supported; SVG uses Sharp only. GPS normalization is built in.
 - PDF metadata requires `pdfinfo`; a PDF thumbnail requires `pdftoppm`. Video metadata
   requires `ffprobe`; video thumbnails require `ffmpeg`. Do not confuse these executables.
+- HEIC/HEIF variants require `heif-dec` with an HEVC decoder, unless Sharp was built with HEVC
+  support. In custom converters, wrap Sharp reads of an original in `withReadableImage()`; check
+  a server with `isHeicDecoderAvailable()`. Both come from `/media/heic`.
 - DOCX originals currently have no metadata extractor. Document thumbnails can still use
   LibreOffice and Poppler. No extracted metadata is different from a processing error.
 - A missing dependency or corrupt supported file raises an error; unsupported MIME types
